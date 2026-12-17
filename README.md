@@ -1,5 +1,9 @@
 # @webship.co/workspace-strapi
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-strapi) · [GitHub](https://github.com/webship/workspace-strapi) · [Issues](https://github.com/webship/workspace-strapi/issues) · [Releases](https://github.com/webship/workspace-strapi/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/strapi) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Strapi for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real Strapi app in a container (made with the official installer, `create-strapi`, the
 Community Edition, on PostgreSQL, with a content model and its sample content on request), a Strapi
@@ -16,7 +20,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 the way the Gatsby and Django plugins run theirs: a generic project, the language in the web image,
 the server as a daemon.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -25,6 +29,8 @@ bash core/scripts/plugins.sh --activate strapi --with-needs                     
 bash core/scripts/plugins.sh --install strapi                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure strapi                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require strapi --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -98,6 +104,18 @@ The Community Edition only: the installer runs with `--skip-cloud` (no cloud log
 telemetry is off (`STRAPI_TELEMETRY_DISABLED=true`, and `telemetryDisabled` in the app's
 `package.json`), and no licence key is ever set. The admin still shows the paid plans' pages in its
 settings menu (they open an offer, not a feature); the plugin never opens them.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Strapi (the build makes them with its own tools).
+
+| User | Role in Strapi | What they can do |
+| --- | --- | --- |
+| `administrator` | Super Admin | Everything |
+| `editor` | Editor | Every entry, publishing included |
+| `author` | Author | Own entries, no publishing |
+
+Roles as Strapi documents them: https://docs.strapi.io/cms/features/rbac
 
 ## The commands
 
